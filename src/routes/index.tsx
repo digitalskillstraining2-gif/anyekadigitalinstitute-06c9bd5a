@@ -92,7 +92,7 @@ const FALLBACK_IMG =
 const courses = [
   {
     title: "Virtual Assistant Mastery",
-    duration: "8 Weeks",
+    duration: "6 Weeks",
     desc: "A comprehensive career-launch program designed to equip learners with the skills, tools, and confidence to succeed as professional Virtual Assistants. Gain hands-on experience, learn modern AI workflows, and discover how to attract and retain clients in today's digital economy.",
     originalPrice: "KSh 6,500",
     discount: "50% OFF",
@@ -123,9 +123,9 @@ const courses = [
     offerPrice: "KSh 3,000",
   },
   {
-    title: "Mobile Video Editing Masterclass",
+    title: "Video Editing Masterclass",
     duration: "6 Weeks",
-    desc: "Master mobile video editing using your smartphone. Learn to create professional Reels, social media content, and marketing videos with CapCut and Video Maker, even with no previous editing experience.",
+    desc: "Learn to plan, edit, and produce professional videos for social media, marketing, and digital projects. Build practical skills in pacing, transitions, captions, audio, and visual storytelling—even with no prior editing experience.",
     originalPrice: "KSh 6,000",
     discount: "42% OFF",
     offerPrice: "KSh 3,499",
@@ -162,12 +162,33 @@ const courses = [
     discount: "50% OFF",
     offerPrice: "KSh 1,500",
   },
+  {
+    title: "Data Analytics Mastery",
+    duration: "6 Weeks",
+    desc: "Build a strong foundation in practical data analytics. Learn to organize, analyze, and interpret data, use essential tools, and turn findings into clear insights—even as a beginner.",
+    originalPrice: "KSh 8,500",
+    discount: "45% OFF",
+    offerPrice: "KSh 4,675",
+  },
+  {
+    title: "Graphic Design Mastery",
+    duration: "6 Weeks",
+    desc: "Build practical graphic design skills with core design principles, Canva, and AI-assisted tools. Create polished visual content for real-world projects, brands, and clients.",
+    originalPrice: "KSh 7,500",
+    discount: "46% OFF",
+    offerPrice: "KSh 4,050",
+  },
+  {
+    title: "Bookkeeping & QuickBooks Mastery",
+    duration: "6 Weeks",
+    desc: "Learn bookkeeping fundamentals and use QuickBooks to record transactions, organize financial records, and support accurate day-to-day business bookkeeping.",
+    originalPrice: "KSh 10,000",
+    discount: "45% OFF",
+    offerPrice: "KSh 5,500",
+  },
 ];
 
 const futureCourses = [
-  { title: "Graphic Design with Canva", Icon: Palette },
-  { title: "Bookkeeping with QuickBooks", Icon: Wallet },
-  { title: "Data Analytics Mastery", Icon: Brain },
   { title: "Microsoft Excel Mastery", Icon: GraduationCap },
   { title: "Cybersecurity Essentials", Icon: Brain },
   { title: "Full-Stack Web Development", Icon: GraduationCap },
@@ -175,12 +196,46 @@ const futureCourses = [
 
 
 const whyUs = [
-  { title: "Experienced Instructors", Icon: Users },
-  { title: "Practical Hands-On Training", Icon: GraduationCap },
-  { title: "Live Interactive Sessions", Icon: Headphones },
-  { title: "Certificate Awarded", Icon: Award },
-  { title: "Career Guidance & Mentorship", Icon: Sparkles },
-  { title: "Affordable Training", Icon: Wallet },
+  {
+    title: "Practical, Hands-On Training",
+    desc: "Learn through practical exercises, assignments, and real-world projects.",
+    Icon: GraduationCap,
+  },
+  {
+    title: "Flexible Evening Classes",
+    desc: "Study through evening sessions designed to accommodate different schedules.",
+    Icon: Clock,
+  },
+  {
+    title: "Instructor-Led Learning",
+    desc: "Receive guidance and support from trainers throughout your learning journey.",
+    Icon: Users,
+  },
+  {
+    title: "Market-Relevant Digital Skills",
+    desc: "Develop practical skills for today's professional and business environments.",
+    Icon: Brain,
+  },
+  {
+    title: "Practical Assignments & Projects",
+    desc: "Create work samples you can share with potential employers and clients.",
+    Icon: Palette,
+  },
+  {
+    title: "Beginner-Friendly Programs",
+    desc: "Start learning new skills, even with little or no prior experience.",
+    Icon: Sparkles,
+  },
+  {
+    title: "Real-World Application & Career Guidance",
+    desc: "Learn to apply your skills in professional, freelance, and business settings—and position yourself for relevant opportunities.",
+    Icon: MessageCircle,
+  },
+  {
+    title: "Certificate Upon Successful Completion",
+    desc: "Receive an ADI certificate after meeting the program's completion requirements.",
+    Icon: Award,
+  },
 ];
 
 function Logo() {
@@ -715,13 +770,13 @@ function Why() {
       <div className="mx-auto max-w-6xl px-5">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-semibold uppercase tracking-wider text-magenta">The ADI Advantage</span>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Why Learn With ADI</h2>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Why Study at Anyeka Digital Institute?</h2>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {whyUs.map(({ title, Icon }, i) => (
+          {whyUs.map(({ title, desc, Icon }, i) => (
             <Reveal key={title} delay={(i % 3) * 90} className="h-full">
             <div
-              className="flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-magenta hover:shadow-pop"
+              className="flex h-full items-start gap-4 rounded-2xl border border-border bg-card p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-magenta hover:shadow-pop"
             >
               <div
                 className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white"
@@ -732,7 +787,10 @@ function Why() {
               >
                 <Icon className="h-6 w-6" />
               </div>
-              <span className="font-semibold">{title}</span>
+              <div className="min-w-0">
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+              </div>
             </div>
             </Reveal>
           ))}
